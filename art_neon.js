@@ -14,9 +14,14 @@ function clear(){
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
-function download(){
+function download() {
     _gaq.push(['_trackEvent', 'neonfuzz', 'download']);
-    window.open(canvas.toDataURL('image/jpeg', 0.9))
+    var link = document.createElement('a');
+    link.download = 'neonflames.jpg';
+    link.href = canvas.toDataURL('image/jpeg', 0.9);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 }
 
 function share(){
